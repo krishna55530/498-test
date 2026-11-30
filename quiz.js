@@ -58,8 +58,17 @@ function select(element) {
     }
 }
 
+function incorrect(wordSelected, transSelected) {
+    wordSelected.classList.add('incorrect');
+    transSelected.classList.add('incorrect');
+    setTimeout(() => {
+        wordSelected.classList.remove('incorrect');
+        transSelected.classList.remove('incorrect');
+    }, 1000);
+}
+
+//IMPROVE LOGIC
 function match() {
-    //better way to do this than adding a selected class?
     const wordSelected = wordElements.find(element => element.classList.contains('selected'));
     const pair = words.find(element => element.q === wordSelected.textContent);
     const transSelected = transElements.find(element => element.classList.contains('selected'));
@@ -77,6 +86,7 @@ function match() {
         } else { //clean-up?
             // Incorrect match
             // both elements red for a second
+            incorrect(wordSelected, transSelected);
             mistakes++;
         }
     } else {

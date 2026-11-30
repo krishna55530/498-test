@@ -221,6 +221,14 @@ button:hover {
     box-shadow: 0 4px 12px rgba(49, 150, 85, .12);
 }
 
+.word.incorrect,
+.translation.incorrect {
+    background: #fdecea;
+    color: #b71c1c;
+    border-color: #e57373;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, .12);
+}
+
 .word.selected:hover,
 .translation.selected:hover {
     background: #c8efd5;
