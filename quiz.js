@@ -70,10 +70,8 @@ function match() {
         const wordIndex = wordElements.indexOf(wordSelected);
         const transIndex = transElements.indexOf(transSelected);
 
-        if (words[wordIndex].a === words[transIndex].q) {
+        if (pair.a === transSelected.textContent) {
             // Correct match
-            wordSelected.classList.remove('selected');
-            transSelected.classList.remove('selected');
             wordSelected.disabled = true;
             transSelected.disabled = true;
         } else { //clean-up?
@@ -84,6 +82,10 @@ function match() {
     } else {
         mistakes++;
     }
+
+    //remove selected class from both elements
+    wordSelected.classList.remove('selected');
+    transSelected.classList.remove('selected');
 
     mistakesElement.textContent = `Mistakes: ${mistakes}`;
 }
@@ -102,4 +104,5 @@ function newQuiz() {
 
     index = index + n;
     counterElement.textContent = `${index} / ${total}`;
+    mistakesElement.textContent = `Mistakes: ${mistakes}`;
 }
