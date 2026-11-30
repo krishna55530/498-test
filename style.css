@@ -220,6 +220,14 @@ button:hover {
     border-color: #65c98a;
     box-shadow: 0 4px 12px rgba(49, 150, 85, .12);
 }
+.word.disabled,
+.translation.disabled {
+    background: #f0f0f0;
+    color: #999;
+    border-color: #ccc;
+    box-shadow: none;
+    cursor: not-allowed;
+}
 
 .word.incorrect,
 .translation.incorrect {

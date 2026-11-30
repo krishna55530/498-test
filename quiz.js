@@ -101,6 +101,12 @@ function match() {
 }
 
 function newQuiz() {
+    //remove any previous selections
+    wordElements.forEach(el => el.classList.remove('selected'));
+    transElements.forEach(el => el.classList.remove('selected'));
+    wordElements.forEach(el => el.disabled = false);
+    transElements.forEach(el => el.disabled = false);
+
     if (index + 6 > total) {
         let n = total - index;
     } else {
