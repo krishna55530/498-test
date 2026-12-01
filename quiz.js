@@ -107,10 +107,12 @@ function newQuiz() {
     //clear previous selections and states
     currWords.forEach(el => {
         el.classList.remove('selected', 'correct', 'incorrect', 'disabled');
+        el.style.pointerEvents = 'auto';
     });
 
     currTrans.forEach(el => {
         el.classList.remove('selected', 'correct', 'incorrect', 'disabled');
+        el.style.pointerEvents = 'auto';
     });
 
     //stop if there are no more words

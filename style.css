@@ -225,7 +225,8 @@ button:hover {
     color: #999;
     border-color: #ccc;
     box-shadow: none;
-    cursor: not-allowed;
+    cursor: default; /*not-allowed*/
+    pointer-events: none;
 }
 
 .word.incorrect,
