@@ -89,8 +89,8 @@ function match(wordSelected, transSelected) {
 
     if (pair.a === transSelected.textContent) {
         correct(wordSelected, transSelected);
-        wordSelected.disabled = true;
-        transSelected.disabled = true;
+        wordSelected.classList.add('disabled');
+        transSelected.classList.add('disabled');
     } else {
         incorrect(wordSelected, transSelected);
         mistakes++;
@@ -141,4 +141,14 @@ function newQuiz() {
     index += n;
     counterElement.textContent = `${index} / ${total}`;
     mistakesElement.textContent = `Mistakes: ${mistakes}`;
+}
+
+function reset(){
+    index = 0;
+    mistakes = 0;
+    nextButton.disabled = false;
+    //shuffle array of words
+    //words.sort(() => Math.random() - 0.5);
+
+    newQuiz();
 }

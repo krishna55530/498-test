@@ -180,11 +180,10 @@ button:hover {
     gap: 0.75em;
 }
 
-/* Selected state - overwritten below?*/
 .selected {
     background: #d9f5e3;
-    color: #247a45;
-    border: 1.5px solid #65c98a;
+    color: var(--accent-strong);
+    border-color: var(--accent);
     box-shadow: 0 4px 12px rgba(49, 150, 85, .12);
 }
 
@@ -214,6 +213,7 @@ button:hover {
     box-shadow: 0 8px 18px rgba(73, 49, 132, .10);
 }
 
+/* redundant?*/
 .word.selected,
 .translation.selected {
     background: #d9f5e3;
