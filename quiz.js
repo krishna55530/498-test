@@ -103,10 +103,10 @@ function match(wordSelected, transSelected) {
 
 function newQuiz() {
     //remove any previous selections
-    wordElements.forEach(el => el.classList.remove('selected'));
-    transElements.forEach(el => el.classList.remove('selected'));
-    wordElements.forEach(el => el.disabled = false);
-    transElements.forEach(el => el.disabled = false);
+    currWords.forEach(el => el.classList.remove('selected'));
+    currTrans.forEach(el => el.classList.remove('selected'));
+    currWords.forEach(el => el.disabled = false);
+    currTrans.forEach(el => el.disabled = false);
 
     if (index + 6 > total) {
         let n = total - index;
@@ -115,9 +115,11 @@ function newQuiz() {
     }
 
     for (i = 0; i < n; i++) {
-        wordElements[index + i].textContent = words[index + i].a;
-        transElements[index + i].textContent = words[index + i].q;
+        currWords[index + i].textContent = words[index + i].a;
+        currTrans[index + i].textContent = words[index + i].q;
     }
+
+    //RANDOMIZE ORDER OF WORDS AND TRANSLATIONS
 
     index = index + n;
     counterElement.textContent = `${index} / ${total}`;
