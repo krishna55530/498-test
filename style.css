@@ -215,7 +215,6 @@ button:hover {
 /* redundant?*/
 .word.selected,
 .translation.selected {
-    background: #d9f5e3;
     color: var(--accent-strong);
     border-color: var(--accent);
     box-shadow: 0 4px 12px rgba(49, 150, 85, .12);
@@ -245,11 +244,10 @@ button:hover {
     box-shadow: 0 4px 12px rgba(49, 150, 85, .12);
 }
 
+
 .word.selected:hover,
 .translation.selected:hover {
-    background: #c8efd5;
-    color: #1d6639;
-    border-color: #45b873;
+    background: #d7c8ff;
 }
 
 /* Counter */
