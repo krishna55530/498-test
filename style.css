@@ -181,7 +181,6 @@ button:hover {
 }
 
 .selected {
-    background: #d9f5e3;
     color: var(--accent-strong);
     border-color: var(--accent);
     box-shadow: 0 4px 12px rgba(49, 150, 85, .12);

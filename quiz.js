@@ -139,7 +139,7 @@ function newQuiz() {
     //RANDOMIZE ORDER OF WORDS AND TRANSLATIONS
 
     index += n;
-    counterElement.textContent = `${index} / ${total}`;
+    counterElement.textContent = `Words Seen: ${index} / ${total}`;
     mistakesElement.textContent = `Mistakes: ${mistakes}`;
 }
 
