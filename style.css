@@ -252,7 +252,7 @@ button:hover {
 
 /* Counter */
 
-#counter {
+#counter, #mistakes {
     font-size: 14px;
     color: var(--muted);
     font-weight: 800;
