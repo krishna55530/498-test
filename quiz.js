@@ -89,6 +89,8 @@ function match(wordSelected, transSelected) {
 
     if (pair.a === transSelected.textContent) {
         correct(wordSelected, transSelected);
+        wordSelected.disabled = true;
+        transSelected.disabled = true;
     } else {
         incorrect(wordSelected, transSelected);
         mistakes++;
@@ -102,26 +104,41 @@ function match(wordSelected, transSelected) {
 }
 
 function newQuiz() {
-    //remove any previous selections
-    currWords.forEach(el => el.classList.remove('selected'));
-    currTrans.forEach(el => el.classList.remove('selected'));
-    currWords.forEach(el => el.disabled = false);
-    currTrans.forEach(el => el.disabled = false);
+    //clear previous selections and states
+    currWords.forEach(el => {
+        el.classList.remove('selected', 'correct', 'incorrect', 'disabled');
+    });
 
-    if (index + 6 > total) {
-        let n = total - index;
-    } else {
-        n = 6;
+    currTrans.forEach(el => {
+        el.classList.remove('selected', 'correct', 'incorrect', 'disabled');
+    });
+
+    //stop if there are no more words
+    if (index >= total) {
+        counterElement.textContent = `${total} / ${total}`;
+        nextButton.disabled = true;
+        return;
     }
 
-    for (i = 0; i < n; i++) {
-        currWords[index + i].textContent = words[index + i].a;
-        currTrans[index + i].textContent = words[index + i].q;
+    const n = Math.min(6, total - index);
+
+    //fill the six slots
+    for (let i = 0; i < 6; i++) {
+        if (i < n) {
+            currWords[i].textContent = words[index + i].q;
+            currTrans[i].textContent = words[index + i].a;
+            currWords[i].style.display = '';
+            currTrans[i].style.display = '';
+        } else {
+            // Hide unused slots in the final quiz
+            currWords[i].style.display = 'none';
+            currTrans[i].style.display = 'none';
+        }
     }
 
     //RANDOMIZE ORDER OF WORDS AND TRANSLATIONS
 
-    index = index + n;
+    index += n;
     counterElement.textContent = `${index} / ${total}`;
     mistakesElement.textContent = `Mistakes: ${mistakes}`;
 }
